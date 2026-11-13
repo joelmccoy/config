@@ -1,0 +1,6 @@
+# Keep command history on this machine.
+auto_sync = false
+update_check = false # Mise manages Atuin's Homebrew package updates.
+
+# Shell initialization enables Atuin on Ctrl-R and Up Arrow.
+# Keep the history database outside this repo.

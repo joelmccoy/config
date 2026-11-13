@@ -1,0 +1,63 @@
+# Global configuration, linked from ~/.dotfiles by bootstrap.sh.
+[tools]
+node = { version = "26", auto_update = "24h" }
+go = { version = "latest", auto_update = "24h" }
+"npm:@earendil-works/pi-coding-agent" = { version = "latest", auto_update = "24h" }
+claude = { version = "latest", auto_update = "24h" }
+codex = { version = "latest", auto_update = "24h" }
+herdr = { version = "latest", auto_update = "24h" }
+
+[bootstrap.packages]
+"brew:git" = "latest"
+"brew:gh" = "latest"
+"brew:jq" = "latest"
+"brew:ripgrep" = "latest"
+"brew:zoxide" = "latest"
+"brew:fzf" = "latest"
+"brew:atuin" = "latest"
+"brew:starship" = "latest"
+"brew:kubernetes-cli" = "latest"
+"brew:helm" = "latest"
+"brew:k9s" = "latest"
+"brew:neovim" = "latest"
+"brew:zsh-autosuggestions" = "latest"
+"brew:zsh-syntax-highlighting" = "latest"
+"brew-cask:ghostty" = "latest"
+"brew-cask:orbstack" = "latest"
+
+[bootstrap.repos]
+"~/.local/share/cyberdream.nvim" = { url = "https://github.com/scottmckendry/cyberdream.nvim.git", depth = 1 }
+
+[dotfiles]
+"~/.zshrc" = { mode = "symlink" }
+"~/.config/ghostty/config" = { mode = "symlink" }
+"~/.config/ghostty/themes/cyberdream" = { source = "~/.local/share/cyberdream.nvim/extras/ghostty/cyberdream", mode = "symlink" }
+"~/.config/herdr/config.toml" = { mode = "symlink" }
+"~/.config/k9s/config.yaml" = { mode = "symlink" }
+"~/.config/k9s/skins/cyberdream.yaml" = { source = "~/.local/share/cyberdream.nvim/extras/k9s/cyberdream.yml", mode = "symlink" }
+"~/.pi/agent/settings.json" = { mode = "symlink" }
+"~/.pi/agent/themes/cyberdream.json" = { source = "~/.local/share/cyberdream.nvim/extras/pi/cyberdream.json", mode = "symlink" }
+"~/.config/starship.toml" = { mode = "symlink" }
+"~/.config/atuin/config.toml" = { mode = "symlink" }
+"~/.config/nvim" = { mode = "symlink" }
+
+[bootstrap.hooks]
+pre-dotfiles = 'bash "$HOME/.dotfiles/scripts/check-dotfiles.sh"'
+post-tools = 'nvim --headless "+Lazy! sync" +qa'
+
+# Mise writes and loads ~/Library/LaunchAgents/dev.mise.package-updates.plist.
+# https://mise.jdx.dev/bootstrap/launchd.html
+[bootstrap.macos.launchd.agents.package-updates]
+program = "~/.local/bin/mise"
+args = ["bootstrap", "packages", "upgrade", "--yes"]
+start_interval = 86400
+working_directory = "~/.dotfiles"
+environment = { PATH = "/opt/homebrew/bin:/opt/homebrew/sbin:/usr/bin:/bin:/usr/sbin:/sbin" }
+process_type = "Background"
+stdout_path = "~/Library/Logs/mise-package-updates.log"
+stderr_path = "~/Library/Logs/mise-package-updates.err.log"
+
+[tasks.update]
+description = "Upgrade declared native packages, apps, and mise tools"
+dir = "{{env.HOME}}/.dotfiles"
+run = ["mise bootstrap packages upgrade --yes", "mise upgrade --yes"]

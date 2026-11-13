@@ -1,0 +1,1 @@
+Keep comments timeless. Write them only to clarify non-obvious behavior, constraints, or enduring design rationale. Exclude session context, progress notes, temporary plans, and implementation justifications specific to a conversation.
