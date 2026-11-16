@@ -1,4 +1,7 @@
 # Global configuration, linked from ~/.dotfiles by bootstrap.sh.
+[settings]
+minimum_release_age = "3d"
+
 [tools]
 node = { version = "26", auto_update = "24h" }
 go = { version = "latest", auto_update = "24h" }
@@ -10,6 +13,7 @@ herdr = { version = "latest", auto_update = "24h" }
 [bootstrap.packages]
 "brew:git" = "latest"
 "brew:gh" = "latest"
+"brew:crit" = "latest"
 "brew:jq" = "latest"
 "brew:ripgrep" = "latest"
 "brew:zoxide" = "latest"
@@ -30,12 +34,21 @@ herdr = { version = "latest", auto_update = "24h" }
 
 [dotfiles]
 "~/.zshrc" = { mode = "symlink" }
+"~/.npmrc" = { mode = "symlink" }
 "~/.config/ghostty/config" = { mode = "symlink" }
 "~/.config/ghostty/themes/cyberdream" = { source = "~/.local/share/cyberdream.nvim/extras/ghostty/cyberdream", mode = "symlink" }
 "~/.config/herdr/config.toml" = { mode = "symlink" }
 "~/.config/k9s/config.yaml" = { mode = "symlink" }
 "~/.config/k9s/skins/cyberdream.yaml" = { source = "~/.local/share/cyberdream.nvim/extras/k9s/cyberdream.yml", mode = "symlink" }
+"~/.pi/agent/AGENTS.md" = { source = "~/.dotfiles/agents/AGENTS.md", mode = "symlink" }
+"~/.codex/AGENTS.md" = { source = "~/.dotfiles/agents/AGENTS.md", mode = "symlink" }
+"~/.claude/CLAUDE.md" = { source = "~/.dotfiles/agents/AGENTS.md", mode = "symlink" }
+"~/.agents/skills" = { source = "~/.dotfiles/agents/skills", mode = "symlink" }
+"~/.claude/skills" = { source = "~/.dotfiles/agents/skills", mode = "symlink" }
 "~/.pi/agent/settings.json" = { mode = "symlink" }
+"~/.pi/agent/subagents.json" = { mode = "symlink" }
+"~/.pi/agent/extensions" = { mode = "symlink" }
+"~/.pi/agent/skills" = { mode = "symlink" }
 "~/.pi/agent/themes/cyberdream.json" = { source = "~/.local/share/cyberdream.nvim/extras/pi/cyberdream.json", mode = "symlink" }
 "~/.config/starship.toml" = { mode = "symlink" }
 "~/.config/atuin/config.toml" = { mode = "symlink" }
@@ -43,13 +56,13 @@ herdr = { version = "latest", auto_update = "24h" }
 
 [bootstrap.hooks]
 pre-dotfiles = 'bash "$HOME/.dotfiles/scripts/check-dotfiles.sh"'
-post-tools = 'nvim --headless "+Lazy! sync" +qa'
+post-tools = ['nvim --headless "+Lazy! sync" +qa', 'mise run update-pi-packages']
 
 # Mise writes and loads ~/Library/LaunchAgents/dev.mise.package-updates.plist.
 # https://mise.jdx.dev/bootstrap/launchd.html
 [bootstrap.macos.launchd.agents.package-updates]
 program = "~/.local/bin/mise"
-args = ["bootstrap", "packages", "upgrade", "--yes"]
+args = ["run", "update-packages"]
 start_interval = 86400
 working_directory = "~/.dotfiles"
 environment = { PATH = "/opt/homebrew/bin:/opt/homebrew/sbin:/usr/bin:/bin:/usr/sbin:/sbin" }
@@ -57,7 +70,23 @@ process_type = "Background"
 stdout_path = "~/Library/Logs/mise-package-updates.log"
 stderr_path = "~/Library/Logs/mise-package-updates.err.log"
 
-[tasks.update]
-description = "Upgrade declared native packages, apps, and mise tools"
+[tasks.install-pi-extension-deps]
+description = "Install local Pi extension dependencies"
+dir = "{{env.HOME}}/.dotfiles/.pi/agent"
+run = "npm ci --omit=dev --ignore-scripts"
+
+[tasks.update-pi-packages]
+description = "Update configured Pi packages"
 dir = "{{env.HOME}}/.dotfiles"
-run = ["mise bootstrap packages upgrade --yes", "mise upgrade --yes"]
+depends = ["install-pi-extension-deps"]
+run = "mise exec -- pi update --extensions"
+
+[tasks.update-packages]
+description = "Upgrade declared native packages, apps, and Pi packages"
+dir = "{{env.HOME}}/.dotfiles"
+run = ["mise bootstrap packages upgrade --yes", "mise run update-pi-packages"]
+
+[tasks.update]
+description = "Upgrade mise tools and configured packages"
+dir = "{{env.HOME}}/.dotfiles"
+run = ["mise upgrade --yes", "mise run update-packages"]

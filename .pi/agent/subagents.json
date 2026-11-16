@@ -1,0 +1,4 @@
+{
+  "maxSubagentDepth": 2,
+  "maxConcurrent": 8
+}

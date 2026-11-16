@@ -1,4 +1,9 @@
 {
   "$schema": "https://pi.dev/schemas/settings.schema.json",
-  "theme": "cyberdream"
+  "theme": "cyberdream",
+  "packages": [
+    "npm:pi-vim",
+    "npm:pi-web-access",
+    "npm:@tintinweb/pi-subagents"
+  ]
 }

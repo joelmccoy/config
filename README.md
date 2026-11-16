@@ -24,7 +24,7 @@ mise run update              # Upgrade declared packages and tools
 
 Mise tools check for updates every 24 hours during use. A
 [mise-managed macOS job](https://mise.jdx.dev/bootstrap/launchd.html)
-upgrades declared native packages and apps daily. Logs live at
+upgrades declared native packages, apps, and Pi packages daily. Logs live at
 `~/Library/Logs/mise-package-updates{,.err}.log`.
 
 [Cyberdream](https://github.com/scottmckendry/cyberdream.nvim) supplies the shared
