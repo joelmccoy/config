@@ -51,6 +51,8 @@ return {
       "tofu_ls",
       "helm_ls",
       "dockerls",
+      "taplo",
+      "marksman",
     })
   end,
 }

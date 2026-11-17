@@ -18,6 +18,10 @@ lua-language-server = { version = "latest", auto_update = "24h" }
 "npm:yaml-language-server" = { version = "latest", auto_update = "24h" }
 "npm:vscode-langservers-extracted" = { version = "latest", auto_update = "24h" }
 
+# TOML and Markdown
+taplo = { version = "latest", auto_update = "24h" }
+marksman = { version = "latest", auto_update = "24h" }
+
 # Bash and shell scripts
 "npm:bash-language-server" = { version = "latest", auto_update = "24h" }
 shellcheck = { version = "latest", auto_update = "24h" }
