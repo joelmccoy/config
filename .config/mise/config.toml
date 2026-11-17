@@ -51,6 +51,7 @@ herdr = { version = "latest", auto_update = "24h" }
 # Git
 "brew:git" = "latest"
 "brew:gh" = "latest"
+"brew:lazygit" = "latest"
 
 # Code review
 "brew:crit" = "latest"
@@ -78,6 +79,7 @@ herdr = { version = "latest", auto_update = "24h" }
 "brew-cask:ghostty" = "latest"
 "brew-cask:orbstack" = "latest"
 "brew-cask:raycast" = "latest"
+"brew-cask:t3-code" = "latest"
 
 [dotfiles]
 "~/.gitconfig" = { mode = "symlink" }
