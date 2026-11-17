@@ -31,7 +31,8 @@ ruff = { version = "latest", auto_update = "24h" }
 opentofu = { version = "latest", auto_update = "24h" }
 "github:opentofu/tofu-ls" = { version = "latest", auto_update = "24h" }
 
-# Helm
+# Containers and Kubernetes
+"npm:dockerfile-language-server-nodejs" = { version = "latest", auto_update = "24h" }
 helm-ls = { version = "latest", auto_update = "24h" }
 
 # Coding agents

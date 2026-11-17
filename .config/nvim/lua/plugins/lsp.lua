@@ -50,6 +50,7 @@ return {
       "ruff",
       "tofu_ls",
       "helm_ls",
+      "dockerls",
     })
   end,
 }
