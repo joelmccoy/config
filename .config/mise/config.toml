@@ -92,10 +92,14 @@ herdr = { version = "latest", auto_update = "24h" }
 "~/.config/k9s/config.yaml" = { mode = "symlink" }
 "~/.config/k9s/skins/cyberdream.yaml" = { source = "~/.local/share/nvim/lazy/cyberdream.nvim/extras/k9s/cyberdream.yml", mode = "symlink" }
 "~/.pi/agent/AGENTS.md" = { source = "~/.dotfiles/agents/AGENTS.md", mode = "symlink" }
+"~/.pi/agent/APPEND_SYSTEM.md" = { mode = "symlink" }
 "~/.codex/AGENTS.md" = { source = "~/.dotfiles/agents/AGENTS.md", mode = "symlink" }
 "~/.claude/CLAUDE.md" = { source = "~/.dotfiles/agents/AGENTS.md", mode = "symlink" }
 "~/.agents/skills" = { source = "~/.dotfiles/agents/skills", mode = "symlink" }
 "~/.claude/skills" = { source = "~/.dotfiles/agents/skills", mode = "symlink" }
+"~/.t3/userdata/keybindings.json" = { mode = "symlink" }
+"~/.t3/userdata/themes" = { mode = "symlink" }
+"~/.t3/service.env" = { mode = "symlink" }
 "~/.pi/agent/settings.json" = { mode = "symlink" }
 "~/.pi/agent/subagents.json" = { mode = "symlink" }
 "~/.pi/agent/extensions" = { mode = "symlink" }
