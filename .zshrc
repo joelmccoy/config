@@ -3,12 +3,20 @@ typeset -U path PATH
 path=("$HOME/.local/bin" /opt/homebrew/bin /opt/homebrew/sbin $path)
 export PATH
 export K9S_CONFIG_DIR="$HOME/.config/k9s"
+export EDITOR=nvim
+export VISUAL=nvim
+export KUBE_EDITOR=nvim
+export GH_TELEMETRY=disabled
 
 if (( $+commands[mise] )); then
   eval "$(mise activate zsh)"
 fi
 
+source "$HOME/.config/zsh/aliases.zsh"
+source "$HOME/.config/zsh/keybindings.zsh"
+
 # Initialize completion before fzf's shell integration.
+fpath=(/opt/homebrew/share/zsh/site-functions $fpath)
 autoload -Uz compinit
 compinit
 

@@ -1,6 +1,7 @@
 {
   "$schema": "https://pi.dev/schemas/settings.schema.json",
   "theme": "cyberdream",
+  "tuiMode": "fullscreen",
   "packages": [
     "npm:pi-vim",
     "npm:pi-web-access",

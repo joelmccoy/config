@@ -16,4 +16,10 @@ vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup({
   spec = { { import = "plugins" } },
+  lockfile = (vim.env.DOTFILES_NVIM_CONFIG or vim.fn.stdpath("config")) .. "/lazy-lock.json",
+  performance = {
+    rtp = {
+      paths = vim.env.DOTFILES_NVIM_CONFIG and { vim.env.DOTFILES_NVIM_CONFIG } or {},
+    },
+  },
 })

@@ -28,18 +28,17 @@ herdr = { version = "latest", auto_update = "24h" }
 "brew:zsh-syntax-highlighting" = "latest"
 "brew-cask:ghostty" = "latest"
 "brew-cask:orbstack" = "latest"
-
-[bootstrap.repos]
-"~/.local/share/cyberdream.nvim" = { url = "https://github.com/scottmckendry/cyberdream.nvim.git", depth = 1 }
+"brew-cask:raycast" = "latest"
 
 [dotfiles]
 "~/.zshrc" = { mode = "symlink" }
+"~/.config/zsh" = { mode = "symlink" }
 "~/.npmrc" = { mode = "symlink" }
 "~/.config/ghostty/config" = { mode = "symlink" }
-"~/.config/ghostty/themes/cyberdream" = { source = "~/.local/share/cyberdream.nvim/extras/ghostty/cyberdream", mode = "symlink" }
+"~/.config/ghostty/themes/cyberdream" = { source = "~/.local/share/nvim/lazy/cyberdream.nvim/extras/ghostty/cyberdream", mode = "symlink" }
 "~/.config/herdr/config.toml" = { mode = "symlink" }
 "~/.config/k9s/config.yaml" = { mode = "symlink" }
-"~/.config/k9s/skins/cyberdream.yaml" = { source = "~/.local/share/cyberdream.nvim/extras/k9s/cyberdream.yml", mode = "symlink" }
+"~/.config/k9s/skins/cyberdream.yaml" = { source = "~/.local/share/nvim/lazy/cyberdream.nvim/extras/k9s/cyberdream.yml", mode = "symlink" }
 "~/.pi/agent/AGENTS.md" = { source = "~/.dotfiles/agents/AGENTS.md", mode = "symlink" }
 "~/.codex/AGENTS.md" = { source = "~/.dotfiles/agents/AGENTS.md", mode = "symlink" }
 "~/.claude/CLAUDE.md" = { source = "~/.dotfiles/agents/AGENTS.md", mode = "symlink" }
@@ -49,14 +48,15 @@ herdr = { version = "latest", auto_update = "24h" }
 "~/.pi/agent/subagents.json" = { mode = "symlink" }
 "~/.pi/agent/extensions" = { mode = "symlink" }
 "~/.pi/agent/skills" = { mode = "symlink" }
-"~/.pi/agent/themes/cyberdream.json" = { source = "~/.local/share/cyberdream.nvim/extras/pi/cyberdream.json", mode = "symlink" }
+"~/.pi/agent/prompts" = { mode = "symlink" }
+"~/.pi/agent/themes/cyberdream.json" = { source = "~/.local/share/nvim/lazy/cyberdream.nvim/extras/pi/cyberdream.json", mode = "symlink" }
 "~/.config/starship.toml" = { mode = "symlink" }
 "~/.config/atuin/config.toml" = { mode = "symlink" }
 "~/.config/nvim" = { mode = "symlink" }
 
 [bootstrap.hooks]
-pre-dotfiles = 'bash "$HOME/.dotfiles/scripts/check-dotfiles.sh"'
-post-tools = ['nvim --headless "+Lazy! sync" +qa', 'mise run update-pi-packages']
+pre-dotfiles = ['bash "$HOME/.dotfiles/scripts/check-dotfiles.sh"', 'mise run --skip-tools restore-neovim']
+post-tools = 'mise run update-pi-packages'
 
 # Mise writes and loads ~/Library/LaunchAgents/dev.mise.package-updates.plist.
 # https://mise.jdx.dev/bootstrap/launchd.html
@@ -69,6 +69,18 @@ environment = { PATH = "/opt/homebrew/bin:/opt/homebrew/sbin:/usr/bin:/bin:/usr/
 process_type = "Background"
 stdout_path = "~/Library/Logs/mise-package-updates.log"
 stderr_path = "~/Library/Logs/mise-package-updates.err.log"
+
+[tasks.restore-neovim]
+description = "Restore Neovim plugins from the lockfile"
+dir = "{{env.HOME}}/.dotfiles"
+env = { DOTFILES_NVIM_CONFIG = "{{env.HOME}}/.dotfiles/.config/nvim" }
+run = '''nvim --headless --cmd 'lua vim.opt.rtp:prepend(vim.env.DOTFILES_NVIM_CONFIG)' -u "$DOTFILES_NVIM_CONFIG/init.lua" "+Lazy! restore" +qa'''
+
+[tasks.update-neovim]
+description = "Update Neovim plugins and their lockfile"
+dir = "{{env.HOME}}/.dotfiles"
+env = { DOTFILES_NVIM_CONFIG = "{{env.HOME}}/.dotfiles/.config/nvim" }
+run = '''nvim --headless --cmd 'lua vim.opt.rtp:prepend(vim.env.DOTFILES_NVIM_CONFIG)' -u "$DOTFILES_NVIM_CONFIG/init.lua" "+Lazy! update" +qa'''
 
 [tasks.install-pi-extension-deps]
 description = "Install local Pi extension dependencies"
@@ -89,4 +101,4 @@ run = ["mise bootstrap packages upgrade --yes", "mise run update-pi-packages"]
 [tasks.update]
 description = "Upgrade mise tools and configured packages"
 dir = "{{env.HOME}}/.dotfiles"
-run = ["mise upgrade --yes", "mise run update-packages"]
+run = ["mise upgrade --yes", "mise run update-packages", "mise run update-neovim"]
