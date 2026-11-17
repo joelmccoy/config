@@ -14,8 +14,25 @@ go = { version = "latest", auto_update = "24h" }
 # Lua
 lua-language-server = { version = "latest", auto_update = "24h" }
 
-# YAML
+# YAML and JSON
 "npm:yaml-language-server" = { version = "latest", auto_update = "24h" }
+"npm:vscode-langservers-extracted" = { version = "latest", auto_update = "24h" }
+
+# Bash and shell scripts
+"npm:bash-language-server" = { version = "latest", auto_update = "24h" }
+shellcheck = { version = "latest", auto_update = "24h" }
+shfmt = { version = "latest", auto_update = "24h" }
+
+# Python
+ty = { version = "latest", auto_update = "24h" }
+ruff = { version = "latest", auto_update = "24h" }
+
+# OpenTofu
+opentofu = { version = "latest", auto_update = "24h" }
+"github:opentofu/tofu-ls" = { version = "latest", auto_update = "24h" }
+
+# Helm
+helm-ls = { version = "latest", auto_update = "24h" }
 
 # Coding agents
 "npm:@earendil-works/pi-coding-agent" = { version = "latest", auto_update = "24h" }
