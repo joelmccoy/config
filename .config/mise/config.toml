@@ -3,35 +3,62 @@
 minimum_release_age = "3d"
 
 [tools]
+# JavaScript and TypeScript
 node = { version = "26", auto_update = "24h" }
+"npm:typescript" = { version = "latest", auto_update = "24h" }
+
+# Go
 go = { version = "latest", auto_update = "24h" }
+"go:golang.org/x/tools/gopls" = { version = "latest", auto_update = "24h" }
+
+# Lua
+lua-language-server = { version = "latest", auto_update = "24h" }
+
+# YAML
+"npm:yaml-language-server" = { version = "latest", auto_update = "24h" }
+
+# Coding agents
 "npm:@earendil-works/pi-coding-agent" = { version = "latest", auto_update = "24h" }
 claude = { version = "latest", auto_update = "24h" }
 codex = { version = "latest", auto_update = "24h" }
+
+# Terminal sessions
 herdr = { version = "latest", auto_update = "24h" }
 
 [bootstrap.packages]
+# Git
 "brew:git" = "latest"
 "brew:gh" = "latest"
+
+# Code review
 "brew:crit" = "latest"
+
+# Shell utilities
 "brew:jq" = "latest"
 "brew:ripgrep" = "latest"
 "brew:zoxide" = "latest"
 "brew:fzf" = "latest"
 "brew:atuin" = "latest"
 "brew:starship" = "latest"
+"brew:zsh-autosuggestions" = "latest"
+"brew:zsh-syntax-highlighting" = "latest"
+
+# Kubernetes
 "brew:kubernetes-cli" = "latest"
 "brew:helm" = "latest"
 "brew:k9s" = "latest"
+
+# Neovim
 "brew:neovim" = "latest"
 "brew:tree-sitter-cli" = "latest"
-"brew:zsh-autosuggestions" = "latest"
-"brew:zsh-syntax-highlighting" = "latest"
+
+# Applications
 "brew-cask:ghostty" = "latest"
 "brew-cask:orbstack" = "latest"
 "brew-cask:raycast" = "latest"
 
 [dotfiles]
+"~/.gitconfig" = { mode = "symlink" }
 "~/.zshrc" = { mode = "symlink" }
 "~/.config/zsh" = { mode = "symlink" }
 "~/.npmrc" = { mode = "symlink" }
