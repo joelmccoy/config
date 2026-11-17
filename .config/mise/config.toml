@@ -24,6 +24,7 @@ herdr = { version = "latest", auto_update = "24h" }
 "brew:helm" = "latest"
 "brew:k9s" = "latest"
 "brew:neovim" = "latest"
+"brew:tree-sitter-cli" = "latest"
 "brew:zsh-autosuggestions" = "latest"
 "brew:zsh-syntax-highlighting" = "latest"
 "brew-cask:ghostty" = "latest"
