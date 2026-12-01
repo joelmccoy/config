@@ -1,2 +1,5 @@
 [init]
 	defaultBranch = main
+[user]
+	name = Joel McCoy
+	email = nbajoel@gmail.com
