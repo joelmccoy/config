@@ -5,6 +5,7 @@
   "packages": [
     "npm:pi-vim",
     "npm:pi-web-access",
-    "npm:@tintinweb/pi-subagents"
+    "npm:@tintinweb/pi-subagents",
+    "git:github.com/earendil-works/pi-claude-code"
   ]
 }
