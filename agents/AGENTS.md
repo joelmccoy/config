@@ -11,3 +11,4 @@ Keep comments timeless. Write them only to clarify non-obvious behavior, constra
 ## Git
 
 - Author commits and pull requests as the user only. Omit Co-Authored-By trailers and "Generated with" attribution lines.
+- When a skill specifies its own attribution for a PR description or GitHub comment, such as a model and harness line or an agent note, follow the skill. Commits stay authored by the user only.
