@@ -61,6 +61,7 @@ codex = { version = "latest", auto_update = "24h" }
 
 # Shell utilities
 "brew:jq" = "latest"
+"brew:yq" = "latest"
 "brew:ripgrep" = "latest"
 "brew:zoxide" = "latest"
 "brew:fzf" = "latest"
