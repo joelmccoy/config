@@ -1,0 +1,37 @@
+#!/bin/bash
+# Pull main, apply and upgrade everything, then publish the refreshed Neovim lockfile.
+# The scheduled job runs this unattended, so it refuses to run on a checkout it
+# cannot fast-forward instead of stashing or overwriting anything.
+set -euo pipefail
+
+repo="$HOME/.dotfiles"
+lockfile=.config/nvim/lazy-lock.json
+cd "$repo"
+
+branch=$(git symbolic-ref --short HEAD)
+if [[ $branch != main ]]; then
+  printf 'Skipping update: %s is on %s, not main.\n' "$repo" "$branch" >&2
+  exit 1
+fi
+
+if [[ -n $(git status --porcelain) ]]; then
+  printf 'Skipping update: %s has uncommitted changes:\n%s\n' "$repo" "$(git status --short)" >&2
+  exit 1
+fi
+
+git fetch --quiet origin main
+# Publish lockfile commits left behind by an earlier run whose push failed.
+if [[ -n $(git rev-list origin/main..HEAD) ]]; then
+  git rebase --quiet origin/main
+  git push --quiet origin HEAD:main
+fi
+git merge --quiet --ff-only origin/main
+
+mise bootstrap --update --upgrade --yes
+mise run update-neovim
+
+if [[ -n $(git status --porcelain -- "$lockfile") ]]; then
+  git add -- "$lockfile"
+  git commit --quiet -m "chore: update neovim plugins"
+  git push --quiet origin HEAD:main
+fi

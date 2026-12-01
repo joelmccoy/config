@@ -105,7 +105,8 @@ codex = { version = "latest", auto_update = "24h" }
 "~/.t3/userdata/keybindings.json" = { mode = "symlink" }
 "~/.t3/userdata/themes" = { mode = "symlink" }
 "~/.t3/service.env" = { mode = "symlink" }
-"~/.pi/agent/settings.json" = { mode = "symlink" }
+# Pi writes its own state into settings.json, so mise owns only the keys in the repo copy.
+"~/.pi/agent/settings.json/shared" = { source = "~/.dotfiles/.pi/agent/settings.json", merge = true }
 "~/.pi/agent/subagents.json" = { mode = "symlink" }
 "~/.pi/agent/extensions" = { mode = "symlink" }
 "~/.pi/agent/skills" = { mode = "symlink" }
@@ -123,7 +124,7 @@ post-tools = 'mise run update-pi-packages'
 # https://mise.jdx.dev/bootstrap/launchd.html
 [bootstrap.macos.launchd.agents.package-updates]
 program = "~/.local/bin/mise"
-args = ["run", "update-packages"]
+args = ["run", "update"]
 start_interval = 86400
 working_directory = "~/.dotfiles"
 environment = { PATH = "/opt/homebrew/bin:/opt/homebrew/sbin:/usr/bin:/bin:/usr/sbin:/sbin" }
@@ -154,12 +155,7 @@ dir = "{{env.HOME}}/.dotfiles"
 depends = ["install-pi-extension-deps"]
 run = "mise exec -- pi update --extensions"
 
-[tasks.update-packages]
-description = "Upgrade declared native packages, apps, and Pi packages"
-dir = "{{env.HOME}}/.dotfiles"
-run = ["mise bootstrap packages upgrade --yes", "mise run update-pi-packages"]
-
 [tasks.update]
-description = "Upgrade mise tools and configured packages"
+description = "Pull main, apply and upgrade everything, and publish Neovim lockfile updates"
 dir = "{{env.HOME}}/.dotfiles"
-run = ["mise upgrade --yes", "mise run update-packages", "mise run update-neovim"]
+run = 'bash "$HOME/.dotfiles/scripts/update.sh"'
