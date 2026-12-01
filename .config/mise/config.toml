@@ -56,6 +56,9 @@ codex = { version = "latest", auto_update = "24h" }
 # Code review
 "brew:crit" = "latest"
 
+# Coding agents
+"brew-cask:antigravity-cli" = "latest"
+
 # Shell utilities
 "brew:jq" = "latest"
 "brew:ripgrep" = "latest"
@@ -76,7 +79,6 @@ codex = { version = "latest", auto_update = "24h" }
 "brew:tree-sitter-cli" = "latest"
 
 # Applications
-"brew-cask:antigravity" = "latest"
 "brew-cask:ghostty" = "latest"
 "brew-cask:orbstack" = "latest"
 "brew-cask:raycast" = "latest"
