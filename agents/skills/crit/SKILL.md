@@ -78,7 +78,7 @@ For each unresolved comment:
 1. Understand what the comment asks for
 2. If it contains a suggestion block, apply that specific change
 3. Revise the referenced file (plan or code file from the diff)
-4. Reply with what you did: `crit comment --reply-to <id> --author 'Pi' '<what you did>'` (reply bodies support markdown)
+4. Reply with what you did: `crit comment --reply-to <id> --author '<agent name>' '<what you did>'` (reply bodies support markdown)
 5. **Do not pass `--resolve`.** Resolving is the reviewer's call. Only add `--resolve` if the user explicitly asks.
 
 Editing the plan file triggers Crit's live reload — the user sees changes in the browser immediately.
@@ -91,7 +91,7 @@ Use `--json` for a single bulk call instead of one invocation per comment:
 echo '[
   {"reply_to": "c_a1b2c3", "body": "Fixed"},
   {"reply_to": "c_d4e5f6", "body": "Refactored as suggested"}
-]' | crit comment --json --author 'Pi'
+]' | crit comment --json --author '<agent name>'
 ```
 
 ## Step 5: Signal completion and start next round
