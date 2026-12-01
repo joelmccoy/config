@@ -77,10 +77,10 @@ herdr = { version = "latest", auto_update = "24h" }
 
 # Applications
 "brew-cask:ghostty" = "latest"
+"brew-cask:handy" = "latest"
 "brew-cask:orbstack" = "latest"
 "brew-cask:raycast" = "latest"
 "brew-cask:t3-code" = "latest"
-"brew-cask:wispr-flow" = "latest"
 
 [dotfiles]
 "~/.gitconfig" = { mode = "symlink" }
