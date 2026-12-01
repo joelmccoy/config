@@ -44,14 +44,14 @@ helm-ls = { version = "latest", auto_update = "24h" }
 claude = { version = "latest", auto_update = "24h" }
 codex = { version = "latest", auto_update = "24h" }
 
-# Terminal sessions
-herdr = { version = "latest", auto_update = "24h" }
-
 [bootstrap.packages]
 # Git
 "brew:git" = "latest"
 "brew:gh" = "latest"
 "brew:lazygit" = "latest"
+
+# Terminal sessions
+"brew:tmux" = "latest"
 
 # Code review
 "brew:crit" = "latest"
@@ -88,7 +88,9 @@ herdr = { version = "latest", auto_update = "24h" }
 "~/.npmrc" = { mode = "symlink" }
 "~/.config/ghostty/config" = { mode = "symlink" }
 "~/.config/ghostty/themes/cyberdream" = { source = "~/.local/share/nvim/lazy/cyberdream.nvim/extras/ghostty/cyberdream", mode = "symlink" }
-"~/.config/herdr/config.toml" = { mode = "symlink" }
+"~/.config/tmux/tmux.conf" = { mode = "symlink" }
+"~/.local/bin/tmux-dev" = { mode = "symlink" }
+"~/.local/bin/trae" = { mode = "symlink" }
 "~/.config/k9s/config.yaml" = { mode = "symlink" }
 "~/.config/k9s/skins/cyberdream.yaml" = { source = "~/.local/share/nvim/lazy/cyberdream.nvim/extras/k9s/cyberdream.yml", mode = "symlink" }
 "~/.pi/agent/AGENTS.md" = { source = "~/.dotfiles/agents/AGENTS.md", mode = "symlink" }

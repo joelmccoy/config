@@ -1,0 +1,70 @@
+#!/bin/bash
+# Open a tmux session for a directory with nvim, pi, and lazygit windows,
+# reusing the session when it already exists.
+#
+# Usage: tmux-dev [--ghostty] [dir]
+#   --ghostty  Attach to the session in a new tab of the front Ghostty window.
+set -euo pipefail
+
+# GUI apps can launch this with a minimal PATH.
+export PATH="$HOME/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
+
+ghostty=false
+if [[ ${1:-} == --ghostty ]]; then
+  ghostty=true
+  shift
+fi
+
+dir=$(cd "${1:-$PWD}" && pwd -P)
+
+# Session names must be safe as tmux targets and as shell words.
+sanitize() {
+  local n=${1#.}
+  printf '%s' "${n//[^A-Za-z0-9_-]/_}"
+}
+
+name=$(sanitize "$(basename "$dir")")
+if tmux has-session -t "=$name" 2>/dev/null &&
+  [[ $(tmux display-message -p -t "=$name:" '#{session_path}') != "$dir" ]]; then
+  name=$(sanitize "$(basename "$(dirname "$dir")")-$(basename "$dir")")
+fi
+
+# Programs start from interactive shells so mise and the rest of .zshrc load,
+# and quitting a program leaves the window at a prompt.
+if ! tmux has-session -t "=$name" 2>/dev/null; then
+  tmux new-session -d -s "$name" -c "$dir" -n editor
+  tmux send-keys -t "=$name:editor" nvim Enter
+  tmux new-window -d -t "=$name:" -n pi -c "$dir"
+  tmux send-keys -t "=$name:pi" pi Enter
+  tmux new-window -d -t "=$name:" -n git -c "$dir"
+  tmux send-keys -t "=$name:git" lazygit Enter
+fi
+
+if $ghostty; then
+  attach="/opt/homebrew/bin/tmux attach-session -t '=$name'"
+  # Ghostty creates its first window on launch, so a fresh launch runs the
+  # command there instead of adding a second window.
+  if ! pgrep -xq ghostty; then
+    exec open -a Ghostty --args --initial-command="$attach"
+  fi
+  exec osascript - "$attach" <<'APPLESCRIPT'
+on run argv
+  tell application "Ghostty"
+    set cfg to new surface configuration
+    set command of cfg to item 1 of argv
+    if (count of windows) > 0 then
+      new tab in front window with configuration cfg
+    else
+      new window with configuration cfg
+    end if
+    activate
+  end tell
+end run
+APPLESCRIPT
+fi
+
+if [[ -n ${TMUX:-} ]]; then
+  exec tmux switch-client -t "=$name"
+fi
+
+exec tmux attach-session -t "=$name"
