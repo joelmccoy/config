@@ -16,7 +16,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     map("n", "<leader>e", vim.diagnostic.open_float, "Show diagnostic")
     map("n", "gD", vim.lsp.buf.declaration, "Go to declaration")
     map("n", "gd", vim.lsp.buf.definition, "Go to definition")
-    map("n", "<C-k>", vim.lsp.buf.hover, "Hover documentation")
+    map("n", "<leader>k", vim.lsp.buf.hover, "Hover documentation")
     map("n", "gi", vim.lsp.buf.implementation, "Go to implementation")
     map("n", "<leader>wa", vim.lsp.buf.add_workspace_folder, "Add workspace folder")
     map("n", "<leader>wr", vim.lsp.buf.remove_workspace_folder, "Remove workspace folder")
