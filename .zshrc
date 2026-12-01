@@ -42,12 +42,6 @@ if (( $+commands[starship] )); then
   eval "$(starship init zsh)"
 fi
 
-# Herdr sets HERDR_ENV for shells it starts. Enter it only from Ghostty's
-# top-level interactive shell, and let that shell survive if Herdr exits.
-if [[ -o interactive && ${TERM_PROGRAM:-} == ghostty && -z ${HERDR_ENV:-} ]] && (( $+commands[herdr] )); then
-  herdr
-fi
-
 # Syntax highlighting must follow other ZLE widgets and shell integrations.
 if [[ -r /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
   source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh

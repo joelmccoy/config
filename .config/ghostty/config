@@ -1,3 +1,26 @@
 theme = cyberdream
 background-opacity = 0.9
 font-size = 14
+
+window-padding-x = 10
+window-padding-y = 10
+window-padding-balance = true
+window-padding-color = extend
+cursor-style-blink = false
+
+macos-titlebar-style = transparent
+macos-option-as-alt = true
+
+copy-on-select = clipboard
+# With tmux mouse mode on, hold Shift to use Ghostty's native selection.
+mouse-shift-capture = false
+mouse-hide-while-typing = true
+confirm-close-surface = false
+# Zsh sets the cursor shape for vi modes.
+shell-integration-features = no-cursor
+
+# Bells from tmux windows mark the Ghostty window and title.
+bell-features = no-system,no-audio,attention,title,no-border
+
+keybind = super+shift+h=previous_tab
+keybind = super+shift+l=next_tab

@@ -3,4 +3,3 @@
 *.local.zsh
 node_modules/
 agents/skills/synced/
-.pi/agent/extensions/herdr-*.ts

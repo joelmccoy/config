@@ -1,0 +1,22 @@
+#!/bin/bash
+# T3 Code lists Trae in its "Open in" menu when a `trae` command is on PATH.
+# This shim turns that entry into a Ghostty + tmux session for the project.
+# T3 Code calls it as `trae --new-window <dir>`, `trae <file>`, or
+# `trae --goto <file>:<line>[:<column>]`.
+set -euo pipefail
+
+target=
+for arg in "$@"; do
+  [[ $arg == --* ]] || target=$arg
+done
+[[ -n $target ]] || target=$PWD
+
+# Drop a trailing :line or :line:column position.
+target=$(sed -E 's/(:[0-9]+){1,2}$//' <<<"$target")
+
+if [[ ! -d $target ]]; then
+  file_dir=$(dirname "$target")
+  target=$(git -C "$file_dir" rev-parse --show-toplevel 2>/dev/null || printf '%s' "$file_dir")
+fi
+
+exec "$HOME/.local/bin/tmux-dev" --ghostty "$target"
