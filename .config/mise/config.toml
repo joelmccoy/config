@@ -80,6 +80,8 @@ codex = { version = "latest", auto_update = "24h" }
 "brew:tree-sitter-cli" = "latest"
 
 # Applications
+"brew-cask:chatgpt" = "latest"
+"brew-cask:claude" = "latest"
 "brew-cask:ghostty" = "latest"
 "brew-cask:orbstack" = "latest"
 "brew-cask:raycast" = "latest"
