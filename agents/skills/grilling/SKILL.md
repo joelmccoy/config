@@ -7,7 +7,7 @@ Interview the user relentlessly until you reach a shared understanding. Map this
 
 Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet.
 
-Use the `ask_user` tool for grilling questions whenever the likely answers can be enumerated. Ask exactly one question per `ask_user` call, because the tool only supports one prompt at a time. Put the recommended answer first when that is appropriate, and include a short rationale in the option description. If a question truly cannot be expressed as 2-5 concrete options, ask it in plain text using this format:
+Use your question tool for grilling questions whenever the likely answers can be enumerated: `AskUserQuestion` in Claude Code, `request_user_input` in Codex, `ask_user` in Pi. Ask exactly one question per call. Put the recommended answer first when that is appropriate, and include a short rationale in the option description. If you have no question tool, or a question truly cannot be expressed as a few concrete options, ask it in plain text using this format:
 
 ```
 ❓ **Q1** - **<question title>**: <question body>
@@ -15,7 +15,7 @@ Use the `ask_user` tool for grilling questions whenever the likely answers can b
 ➡️ <your recommended answer>
 ```
 
-After each answer, recompute the design tree frontier and ask the next unblocked question. Do not dump a whole round of enumerated questions in plain text when `ask_user` can handle them.
+After each answer, recompute the design tree frontier and ask the next unblocked question. Do not dump a whole round of enumerated questions in plain text when your question tool can handle them.
 
 Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
 
