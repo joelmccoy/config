@@ -1,0 +1,3 @@
+interface:
+  display_name: "Computer Use"
+  short_description: "Act in native macOS apps, or hand the task to Codex from T3"
