@@ -23,6 +23,8 @@ Do not delegate.
    need the result this turn, and `mode: "async"` otherwise. A wait that
    times out does not cancel the child; its completion still wakes you.
 3. Write a self-contained `task`. The child has no history. Include:
+   - That the user asked for this, with their request quoted verbatim.
+     Codex may refuse screen access requested only by another agent.
    - The goal and the apps involved.
    - What "done" looks like and what to report back.
    - Stop and ask before any irreversible or outward-facing action, such as
@@ -33,7 +35,9 @@ Do not delegate.
 
 ## 3. Report
 
-Relay Codex's result. If Codex reports that it could not get access, say so
+Relay Codex's result. If Codex asks for the user's direct authorization, give
+the user the child thread `link` from `delegate_task` so they can approve
+there. If Codex reports that it could not get access, say so
 plainly and name the likely cause: macOS Screen Recording or Accessibility
 permission for Codex Computer Use, granted in System Settings > Privacy &
 Security.
