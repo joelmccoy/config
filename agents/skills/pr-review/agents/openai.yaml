@@ -1,0 +1,5 @@
+interface:
+  display_name: "PR Review"
+  short_description: "Risk, merge confidence, and high-signal inline comments for a PR"
+policy:
+  allow_implicit_invocation: false
