@@ -4,6 +4,9 @@
 # cannot fast-forward instead of stashing or overwriting anything.
 set -euo pipefail
 
+# launchd starts the job with a PATH that omits the mise install directory.
+export PATH="$HOME/.local/bin:$PATH"
+
 repo="$HOME/.dotfiles"
 lockfile=.config/nvim/lazy-lock.json
 cd "$repo"
