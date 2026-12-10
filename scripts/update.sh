@@ -25,7 +25,7 @@ fi
 git fetch --quiet origin main
 # Publish lockfile commits left behind by an earlier run whose push failed.
 if [[ -n $(git rev-list origin/main..HEAD) ]]; then
-  git rebase --quiet origin/main
+  git merge-base --is-ancestor origin/main HEAD || git rebase --quiet origin/main
   git push --quiet origin HEAD:main
 fi
 git merge --quiet --ff-only origin/main
@@ -34,7 +34,6 @@ mise bootstrap --update --upgrade --yes
 mise run update-neovim
 
 if [[ -n $(git status --porcelain -- "$lockfile") ]]; then
-  git add -- "$lockfile"
-  git commit --quiet -m "chore: update neovim plugins"
+  git commit --quiet -m "chore: update neovim plugins" -- "$lockfile"
   git push --quiet origin HEAD:main
 fi
