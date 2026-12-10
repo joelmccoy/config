@@ -14,8 +14,11 @@ if [[ $branch != main ]]; then
   exit 1
 fi
 
-if [[ -n $(git status --porcelain) ]]; then
-  printf 'Skipping update: %s has uncommitted changes:\n%s\n' "$repo" "$(git status --short)" >&2
+# T3 Code rewrites its keybindings file with every default binding, so local
+# edits to it do not block an update. A pull that changes it still fails safely.
+app_written=(':!.t3/userdata/keybindings.json')
+if [[ -n $(git status --porcelain -- . "${app_written[@]}") ]]; then
+  printf 'Skipping update: %s has uncommitted changes:\n%s\n' "$repo" "$(git status --short -- . "${app_written[@]}")" >&2
   exit 1
 fi
 
