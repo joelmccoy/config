@@ -12,3 +12,14 @@ Keep comments timeless. Write them only to clarify non-obvious behavior, constra
 
 - Author commits and pull requests as the user only. Omit Co-Authored-By trailers and "Generated with" attribution lines.
 - When a skill specifies its own attribution for a PR description or GitHub comment, such as a model and harness line or an agent note, follow the skill. Commits stay authored by the user only.
+
+## Slack, Gmail, Google Calendar, Google Drive
+
+These services are connected only in Claude. When a task needs to read, search or act on them, delegate it to Claude instead of using a local tool:
+
+- In T3 Code, call `delegate_task` with a Claude model as the target. Write the brief so it stands alone: name the service, what to find or do, and what to return, such as message links, quotes, file IDs or event details.
+- Outside T3 Code, run `claude -p "<brief>"` in the shell.
+
+Use the information Claude returns and cite its source links. Read and search tools run without approval. Have Claude send messages, email, invites or file changes only when the user asked for that action. Outside T3 Code, allow that one write tool for the run, such as `claude -p --allowedTools mcp__claude_ai_Slack__slack_send_message "<brief>"`.
+
+Notion and Linear are connected directly here, so use their MCP tools.
