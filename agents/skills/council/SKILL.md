@@ -64,8 +64,9 @@ keep scope limited:
 - Before round 1, restate the user's goal and success metric in one sentence.
   If the request names goals that can conflict, such as fewer runs versus
   faster runs, ask which one wins before building.
-- Each round, record `git diff --shortstat <base>`. Fix only findings that
-  break the stated goal. A finding that needs a new mechanism, such as a new
-  script, trigger, skip rule or workflow, goes to the user as a question.
-- If the diff grows more than 50% past its round 1 size, stop and ask the user
-  before the next round.
+- Record `git diff --shortstat <base>` before round 1 and after each round's
+  fixes. Fix only findings that break the stated goal. A finding that needs a
+  new mechanism, such as a new script, trigger, skip rule or workflow, goes to
+  the user as a question and does not keep the review loop going.
+- If insertions plus deletions grow more than 50% past the count before round
+  1, stop and ask the user before the next round.
