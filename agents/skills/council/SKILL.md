@@ -59,4 +59,14 @@ review after. Continue this process until all delegates are satisfied with the
 outcome.
 
 Do not let repeated reviews result in scope creep. It is your job to fight to
-keep scope limited.
+keep scope limited:
+
+- Before round 1, restate the user's goal and success metric in one sentence.
+  If the request names goals that can conflict, such as fewer runs versus
+  faster runs, ask which one wins before building.
+- Record `git diff --shortstat <base>` before round 1 and after each round's
+  fixes. Fix only findings that break the stated goal. A finding that needs a
+  new mechanism, such as a new script, trigger, skip rule or workflow, goes to
+  the user as a question and does not keep the review loop going.
+- If insertions plus deletions grow more than 50% past the count before round
+  1, stop and ask the user before the next round.
