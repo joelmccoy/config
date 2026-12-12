@@ -18,7 +18,7 @@ loop:
 - You are GPT (Astra, Sol, or any other OpenAI model): use the latest Claude
   Opus.
 
-If the user names a reviewer, use it, as long as it differs from yours.
+If the user names a reviewer from a different family than yours, use it.
 
 Make the most minimal possible changes to appease the reviewers. Be careful
 of scope creep and don't be scared to push back.
