@@ -1,15 +1,26 @@
 ---
-name: astra-loop
-description: Use when the user says "astra loop".
+name: review-loop
+description: Use when the user says "review loop" or "astra loop".
 ---
 
-# astra-loop
+# review-loop
 
 This is a workflow for making your code changes more correct before (or
-sometimes after) filing a pull request. tl;dr - use OpenAI's GPT Astra to review
-your code in a loop.
+sometimes after) filing a pull request. tl;dr - have a model from a different
+family than yours review your code in a loop.
 
-Make the most minimal possible changes to appease the Astra reviewers. Be careful
+## Reviewer
+
+The reviewer is always a different model family from the agent running the
+loop:
+
+- You are Claude: use the latest GPT Astra.
+- You are GPT (Astra, Sol, or any other OpenAI model): use the latest Claude
+  Opus.
+
+If the user names a reviewer from a different family than yours, use it.
+
+Make the most minimal possible changes to appease the reviewers. Be careful
 of scope creep and don't be scared to push back.
 
 ## Budget
@@ -21,7 +32,7 @@ of scope creep and don't be scared to push back.
   the user asks.
 - Stop early if a round returns only nits. Declined nits and comment,
   doc, or format-only fixes need no new round.
-- One reviewer only. Astra must not start subagents or reviewers.
+- One reviewer only. The reviewer must not start subagents or reviewers.
 - Keep a ledger: id, severity, outcome, usage if returned. Never guess it.
 
 ## 1. Scope
@@ -43,19 +54,19 @@ Use one diff command all rounds. State intent and out-of-scope in 1-2
 sentences. Run covering checks. Do not send code this change breaks. Note
 missing or pre-failing checks in the brief.
 
-## 2. Start Astra
+## 2. Start the reviewer
 
-In T3, call `orchestrator_capabilities`. Pick the latest Astra unless the user
-named a version. Do not hardcode an ID. Record provider, model, and effort
+In T3, call `orchestrator_capabilities`. Pick the reviewer from "Reviewer"
+above. Do not hardcode an ID. Record provider, model, and effort
 only if exposed. Use `delegate_task` every round (`role: "review"`,
 `mode: "async"`). Save `taskId`. New `clientRequestId` per round.
 `childThreadId` is storage, not the next target. Do not use
 `t3_thread_send`, `create_threads`, or `t3_thread_launch` for review.
 
 If T3 tools are not listed, try one direct capability call. Outside T3, use
-a native Astra subagent and keep its ID. In Claude Code, use a custom subagent
-only if it is set up to run Astra. If no route runs Astra, report the blocker. Do
-not substitute a model.
+a native subagent on the reviewer model and keep its ID. In Claude Code, use
+a custom subagent only if it is set up to run the reviewer. If no route runs
+it, report the blocker. Do not substitute a model.
 
 Do not edit scoped files while review runs. Wait for the notice. Do not
 poll or start a second reviewer. Timeout, error, or no reply is not
@@ -97,7 +108,7 @@ Start one only if budget remains and a blocker or should is open, behavior code
 changed, or approval does not cover the current behavior diff. Use a fresh
 `delegate_task` in T3, or follow up the saved native ID. Send the round 1 brief,
 the ledger (`fixed:` / `disagree:` / `declined:` + evidence), the same base
-diff, and the change since last round. Tell Astra: open ids and changed code only.
+diff, and the change since last round. Tell the reviewer: open ids and changed code only.
 Mark each old id `resolved` or `still open: <reason>`.
 
 ## 5. Stop and ship
@@ -111,9 +122,9 @@ Do not push during the loop. Push after agreement only if the user asked
 to push, ship, or update the PR. If you push to a PR, add above the model
 blurb:
 
-`Reviewed with astra-loop: <N> rounds with <model>. Astra verdict: approved`.
+`Reviewed with review-loop: <N> rounds with <model>. Reviewer verdict: approved`.
 
 Add `on <effort>` only if verified.
 
-Report: rounds, model, what Astra changed, diff size before/after, fixed and
+Report: rounds, model, what the review changed, diff size before/after, fixed and
 declined findings with reasons, usage if exposed (else say not), pushed or not.
