@@ -38,6 +38,7 @@ opentofu = { version = "latest", auto_update = "24h" }
 # Containers and Kubernetes
 "npm:dockerfile-language-server-nodejs" = { version = "latest", auto_update = "24h" }
 helm-ls = { version = "latest", auto_update = "24h" }
+azure-kubelogin = { version = "latest", auto_update = "24h" }
 
 # Coding agents
 "npm:@earendil-works/pi-coding-agent" = { version = "latest", auto_update = "24h" }
