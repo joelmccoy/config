@@ -15,7 +15,7 @@ Keep comments timeless. Write them only to clarify non-obvious behavior, constra
 
 ## Slack, Gmail, Google Calendar, Google Drive
 
-These services are connected only in Claude. When a task needs to read, search or act on them, delegate it to Claude instead of using a local tool:
+When a task needs to read, search or act on one of these services, use that service's tools directly if they are listed (Claude has them as `mcp__claude_ai_*`). If they are not listed, delegate the task to Claude:
 
 - In T3 Code, call `delegate_task` with a Claude model as the target. Write the brief so it stands alone: name the service, what to find or do, and what to return, such as message links, quotes, file IDs or event details.
 - Outside T3 Code, run `claude -p "<brief>"` in the shell.
