@@ -93,6 +93,7 @@ codex = { version = "latest", auto_update = "24h" }
 "brew-cask:ghostty" = "latest"
 "brew-cask:orbstack" = "latest"
 "brew-cask:raycast" = "latest"
+"brew-cask:rustdesk" = "latest"
 "brew-cask:t3-code" = "latest"
 
 [dotfiles]
