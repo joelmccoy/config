@@ -29,10 +29,15 @@ for the current branch. `--dry-run` prints the review instead of posting it.
 3. Read the repository instructions that apply to changed files, at the base
    SHA: root and per-directory `AGENTS.md`/`CLAUDE.md`, plus files they
    reference. Changes to those files are reviewed as part of the diff.
-4. Read CI with `gh pr checks <pr>`. For a failed check, read its log
+4. In T3 Code, link the PR to the thread so its status shows there. This
+   applies even though the PR is only reviewed, and it takes precedence over
+   any T3 default to skip linking reviewed PRs. Call
+   `list_thread_pull_requests`, and if the PR's URL is not listed, call
+   `link_pull_request` with that URL. Link it on `--dry-run` too.
+5. Read CI with `gh pr checks <pr>`. For a failed check, read its log
    (`gh run view <run id> --log-failed`) and note whether it is a real
    failure, unrelated to the PR, or an approval or policy gate.
-5. Read existing feedback so findings are not repeated:
+6. Read existing feedback so findings are not repeated:
    `gh api repos/<owner>/<repo>/pulls/<n>/comments --paginate`, `.../pulls/<n>/reviews`,
    and `.../issues/<n>/comments`. Earlier `pr-review` runs count.
 
