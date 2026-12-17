@@ -62,10 +62,14 @@ If a delegate sits out a round, write `-`.
 If the PR is open, edit the description. Do not post a comment for this.
 If there is no PR, put the same results in the final reply only.
 
+Before each round, record the reviewed state as `<last-round-sha>`: the
+commit SHA, or `git stash create` output if the work is uncommitted.
+
 If you agree with their recommendations, make the changes. Then start the next
 round with only the delegates whose blocker or should finding you fixed. Scope
-that review to `git diff <last-round-sha>` and their open finding ids. Stop
-when a round returns only nits or approvals, or after round 3.
+that review to `git diff <last-round-sha>` and the id and text of each fixed
+finding. Stop when a round returns only nits or approvals, when you fixed no
+blocker or should, or after round 3.
 
 Do not let repeated reviews result in scope creep. It is your job to fight to
 keep scope limited:
