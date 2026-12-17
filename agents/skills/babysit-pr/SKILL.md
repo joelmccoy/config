@@ -101,17 +101,17 @@ narrows code.
 
 ## Base branch and merging
 
-Keep an eye on changes to `main` and rebase when needed. `pr-wait` reports when
-new base commits touch this PR's files, and when the PR becomes BEHIND or DIRTY.
-`watch_pull_request` reports conflicts only, so check for BEHIND yourself
-before you call the PR ready.
+Rebase only when the PR is DIRTY or a merge requires it. BEHIND alone is not a
+reason to rebase. `pr-wait` reports when new base commits touch this PR's
+files, and when the PR becomes BEHIND or DIRTY. `watch_pull_request` reports
+conflicts.
 If an overlapping PR makes this one obsolete, stop monitoring, report it to the
 user, and ask before closing the PR unless closure was explicitly authorized.
 
 If nothing has changed, stay quiet rather than posting filler comments. Stop
-when `pr-wait` exits 0, or in T3 Code when the merge gate passes on the latest
-head. Merge only when the user explicitly requested it;
+when `pr-wait` exits 0 or exits 1 only because the PR is BEHIND, or in T3 Code
+when the merge gate passes on the latest head. Merge only when the user explicitly requested it;
 otherwise report that the PR is ready. Right before a merge, run `git fetch` and
-check the PR again. Never merge when it is BEHIND or DIRTY, or when base commits
-that landed after the last green run touch this PR's files. Rebase, push, and
-wait for green again.
+check the PR again. Never merge when it is DIRTY. Rebase, push, and wait for
+green again. Do the same when GitHub refuses the merge because the branch is
+out of date.
