@@ -7,6 +7,8 @@ Keep comments timeless. Write them only to clarify non-obvious behavior, constra
 - When drafting text for an issue, ticket, PR, document, or other external destination, write for readers who have not seen this conversation. Name the subject and include the context needed to understand the issue, its impact, and the requested action. Every comparison or connective must have a clear referent within the drafted text.
 - Return requested copy as ready-to-paste text. Keep explanations of your wording and conversational acknowledgments outside the deliverable, and include them only when requested.
 - Use plain, direct language. Lead with the concrete issue and what needs to happen. Include technical detail only where it explains the behavior, impact, or required work. Distinguish confirmed findings from risks and unverified behavior.
+- Answer my question in the first sentence, in plain words, before any detail. Keep chat replies to about 8 short lines unless I ask for depth, and define any term I might not know.
+- Slack drafts: 2-4 short, informal sentences that open with what I'm trying to do and why, then the ask. Keep any steps the reader needs.
 
 ## Git
 
