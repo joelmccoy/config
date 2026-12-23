@@ -9,6 +9,7 @@ Keep comments timeless. Write them only to clarify non-obvious behavior, constra
 - Use plain, direct language. Lead with the concrete issue and what needs to happen. Include technical detail only where it explains the behavior, impact, or required work. Distinguish confirmed findings from risks and unverified behavior.
 - Answer my question in the first sentence, in plain words, before any detail. Keep chat replies to about 8 short lines unless I ask for depth, and define any term I might not know.
 - Slack drafts: 2-4 short, informal sentences that open with what I'm trying to do and why, then the ask. Keep any steps the reader needs.
+- Write each reply as if I have not seen any of your work. Put enough context in the first sentence that the answer makes sense on its own. Use ASD-STE100 Simplified Technical English: short sentences, common words. Explain every internal name (role, secret, table, env var, ticket) in a few words the first time it appears, or leave it out.
 
 ## Git
 
